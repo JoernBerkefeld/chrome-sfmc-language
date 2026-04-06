@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "SFMC Language (Marketing Cloud)",
+    "version": "0.1.0",
+    "description": "AMPscript / SSJS diagnostics, hover, and completions on Salesforce Marketing Cloud (CodeMirror surfaces).",
+    "permissions": ["scripting", "storage"],
+    "host_permissions": ["https://*.exacttarget.com/*", "https://*.marketingcloud.com/*"],
+    "background": {
+        "service_worker": "dist/background.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://*.exacttarget.com/*", "https://*.marketingcloud.com/*"],
+            "js": ["dist/content.js"],
+            "css": ["dist/content.css"],
+            "all_frames": true,
+            "run_at": "document_idle"
+        }
+    ]
+}
